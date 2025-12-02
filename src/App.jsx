@@ -83,7 +83,9 @@ function App() {
 
 function PrivacyToggle({ icon, title, description, enabled, setEnabled }) {
   return (
-    <div className="bg-gray-700 rounded-xl p-4 border border-gray-600 hover:border-blue-500 transition h-full flex flex-col justify-between">
+    <div className="bg-gray-700 rounded-xl p-4 border border-gray-600 hover:border-blue-500 transition h-full flex items-center justify-between gap-4">
+
+      {/* Left Side: Icon + Text */}
       <div className="flex items-start gap-3">
         {icon}
         <div>
@@ -92,25 +94,25 @@ function PrivacyToggle({ icon, title, description, enabled, setEnabled }) {
         </div>
       </div>
 
-      <div className="mt-4">
-        <button
-          onClick={() => setEnabled(!enabled)}
-          aria-pressed={enabled}
-          className={`relative inline-flex h-6 w-12 rounded-full transition-colors duration-200 ease-in-out ${
-            enabled ? "bg-green-500" : "bg-gray-600"
+      {/* Right Side: Toggle */}
+      <button
+        onClick={() => setEnabled(!enabled)}
+        aria-pressed={enabled}
+        className={`relative inline-flex h-6 w-12 rounded-full transition-colors duration-200 ease-in-out flex-shrink-0 ${
+          enabled ? "bg-green-500" : "bg-gray-600"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform duration-200 ease-in-out ${
+            enabled ? "translate-x-6" : "translate-x-1"
           }`}
-          style={{ flexShrink: 0 }}
-        >
-          <span
-            aria-hidden="true"
-            className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform duration-200 ease-in-out ${
-              enabled ? "translate-x-6" : "translate-x-1"
-            }`}
-          />
-        </button>
-      </div>
+        />
+      </button>
+
     </div>
   );
 }
+
 
 export default App;
